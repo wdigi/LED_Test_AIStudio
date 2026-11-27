@@ -82,6 +82,33 @@ export const SensorStudio: React.FC<SensorStudioProps> = ({
         description: 'Interrupt-driven liquid flow meter library with debouncing, volumetric totalizer, and rate calculations.',
       },
     },
+    {
+      name: '3-Axis Accelerometer / IMU (I2C)',
+      desc: 'Signed 16-bit motion data over I2C with WHO_AM_I check, soft reset, and alternate address for vibration and tilt sensing',
+      config: {
+        libraryName: 'Accel3Axis',
+        className: 'Accel3Axis',
+        sensorType: 'i2c',
+        i2cAddressHex: '0x68',
+        i2cAlternateAddressHex: '0x69',
+        i2cBusSpeedKhz: 400,
+        hasWhoAmICheck: true,
+        whoAmIRegisterAddress: '0x75',
+        whoAmIExpectedValue: '0x68',
+        enableSoftReset: true,
+        softResetRegisterAddress: '0x6B',
+        softResetCommandValue: '0x80',
+        enableThresholdAlarm: false,
+        registers: [
+          { id: '1', name: 'ACCEL_XOUT', address: '0x3B', description: 'X-axis acceleration, signed 16-bit', isReadOnly: true, defaultValue: '0x0000', bitWidth: 16, isSigned: true },
+          { id: '2', name: 'ACCEL_YOUT', address: '0x3D', description: 'Y-axis acceleration, signed 16-bit', isReadOnly: true, defaultValue: '0x0000', bitWidth: 16, isSigned: true },
+          { id: '3', name: 'ACCEL_ZOUT', address: '0x3F', description: 'Z-axis acceleration, signed 16-bit', isReadOnly: true, defaultValue: '0x4000', bitWidth: 16, isSigned: true },
+          { id: '4', name: 'TEMP_OUT', address: '0x41', description: 'Die temperature, signed 16-bit', isReadOnly: true, defaultValue: '0x0000', bitWidth: 16, isSigned: true },
+          { id: '5', name: 'PWR_MGMT', address: '0x6B', description: 'Power management and sleep control', isReadOnly: false, defaultValue: '0x00', bitWidth: 8, isSigned: false },
+        ],
+        description: 'I2C 3-axis accelerometer driver with signed raw readings, WHO_AM_I verification and soft reset.',
+      },
+    },
   ];
 
   return (
@@ -91,9 +118,9 @@ export const SensorStudio: React.FC<SensorStudioProps> = ({
         <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
           Curated Sensor Presets
         </label>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {presets.map((p) => {
-            const isMatch = config.sensorType === p.config.sensorType;
+            const isMatch = config.libraryName === p.config.libraryName;
             return (
               <button
                 key={p.name}
